@@ -1,16 +1,10 @@
 import type { PageServerLoad } from './$types';
-import { getTopAdjectives, getSubmissionCount } from '$lib/db';
-import { getSessionId } from '$lib/session';
-import { env } from '$env/dynamic/private';
+import { getTopAdjectives } from '$lib/db';
 
-export const load: PageServerLoad = async ({ cookies }) => {
-  const sessionId = getSessionId(cookies);
-  const adjectives = await getTopAdjectives(30);
-  const submissionCount = await getSubmissionCount(sessionId);
+export const load: PageServerLoad = async () => {
+  const adjectives = getTopAdjectives(30);
 
   return {
-    adjectives,
-    submissionCount,
-    submissionEndDate: env.SUBMISSION_END_DATE ? parseInt(env.SUBMISSION_END_DATE) : null
+    adjectives
   };
 };
